@@ -128,7 +128,7 @@
 
   <!-- CHANNELS -->
   <section class="view" id="view-channels">
-    <h2>Channels</h2>
+    <h2>Videos</h2>
     <div class="card">
       <label for="channelInput">Add a YouTube channel or a website</label>
       <div class="inline">
@@ -139,6 +139,11 @@
       <div class="msg" id="channelMsg"></div>
     </div>
     <div id="channelList"></div>
+    <h2 style="margin-top:18px">All EGEA videos</h2>
+    <div id="allVideosList"></div>
+    <div style="text-align:center;margin-bottom:12px">
+      <button class="btn" id="loadMoreVideos" style="display:none">Load more videos</button>
+    </div>
     <div class="card">
       <details>
         <summary>YouTube API key</summary>
@@ -201,7 +206,7 @@
 
 <nav class="bottom">
   <button data-view="feed" class="active"><span class="ico">▶</span>Updates</button>
-  <button data-view="channels"><span class="ico">📺</span>Channels</button>
+  <button data-view="channels"><span class="ico">📺</span>Videos</button>
   <button data-view="comments"><span class="ico">💬</span>Comments</button>
   <button data-view="testimonies"><span class="ico">🎙</span>Testimonies</button>
 </nav>
@@ -345,6 +350,71 @@
     if (changed) { save("egea.channels", state.channels); renderChannels(); }
   }
 
+  /* ---------- All videos from the EGEA YouTube channel ---------- */
+  let allVideos = store("egea.allVideos", []);
+  let allNextToken = "";
+
+  function renderAllVideos() {
+    const list = $("#allVideosList");
+    if (!list) return;
+    if (!allVideos.length) {
+      list.innerHTML = '<div class="card empty">Videos from the EGEA channel will appear here. Add your YouTube API key and tap Refresh.</div>';
+    } else {
+      list.innerHTML = allVideos.map((v, i) => {
+        const link = "https://www.youtube.com/watch?v=" + v.videoId;
+        return '<div class="card">' +
+          '<div class="row">' +
+            '<img class="thumb" src="' + esc(v.thumb) + '" alt="" loading="lazy">' +
+            '<div style="flex:1;min-width:0"><div class="title">' + esc(v.title) + '</div>' +
+            '<div class="meta">' + fmtDate(v.publishedAt) + '</div>' +
+            '<div class="inline" style="margin-top:8px"><button class="btn small" data-play-all="' + i + '">▶ Play here</button>' +
+            '<a class="meta" href="' + esc(link) + '" target="_blank" rel="noopener">Open</a></div></div>' +
+          '</div>' +
+          '<div data-all-player="' + i + '"></div>' +
+        '</div>';
+      }).join("");
+    }
+    $("#loadMoreVideos").style.display = allNextToken ? "" : "none";
+  }
+
+  // reset = true loads the first page again; otherwise the next page is appended
+  async function loadAllVideos(reset) {
+    const ch = state.channels.find(c => c.kind === "youtube");
+    if (!ch || !ch.uploads || !state.apiKey) return;
+    if (reset) { allVideos = []; allNextToken = ""; }
+    try {
+      const params = { part: "snippet,contentDetails", playlistId: ch.uploads, maxResults: 50 };
+      if (allNextToken) params.pageToken = allNextToken;
+      const data = await yt("playlistItems", params);
+      (data.items || []).forEach(it => {
+        const sn = it.snippet;
+        if (!sn || !sn.resourceId || sn.title === "Private video" || sn.title === "Deleted video") return;
+        allVideos.push({
+          videoId: sn.resourceId.videoId,
+          title: sn.title,
+          publishedAt: (it.contentDetails && it.contentDetails.videoPublishedAt) || sn.publishedAt,
+          thumb: ((sn.thumbnails && (sn.thumbnails.medium || sn.thumbnails.default)) || {}).url || ""
+        });
+      });
+      allNextToken = data.nextPageToken || "";
+      save("egea.allVideos", allVideos);
+      renderAllVideos();
+    } catch (err) {
+      setMsg($("#keyMsg"), "Videos: " + err.message, false);
+    }
+  }
+
+  $("#loadMoreVideos").addEventListener("click", () => loadAllVideos(false));
+
+  $("#allVideosList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-play-all]");
+    if (!btn) return;
+    const v = allVideos[Number(btn.dataset.playAll)];
+    const box = document.querySelector('[data-all-player="' + btn.dataset.playAll + '"]');
+    if (!v || !box) return;
+    box.innerHTML = '<div class="embed"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(v.videoId) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
+  });
+
   /* ---------- Vimeo (public oEmbed, no key needed) ---------- */
   async function vimeoInfo(url) {
     const res = await fetch("https://vimeo.com/api/oembed.json?url=" + encodeURIComponent(url));
@@ -375,7 +445,7 @@
           (c.kind === "youtube" && c.topVideoTitle ? '<div class="meta">Most played: ' + esc(c.topVideoTitle) + '</div>' : '') +
           '<div class="meta">' + link + '</div>' +
           '<div class="inline" style="margin-top:8px"><button class="btn small" data-play-channel="' + i + '">▶ Play now</button>' +
-          '<button class="btn small danger" data-remove="' + i + '">Remove</button></div>' +
+          '</div>' +
           '<div data-channel-player="' + i + '"></div>' +
         '</div></div>';
     }).join("");
@@ -825,6 +895,7 @@
     try {
       await loadFeed();
       await refreshTopVideos();
+      await loadAllVideos(true);
       await loadComments();
       await renderTestimonies();
     } finally {
@@ -859,6 +930,7 @@
   /* ---------- Start ---------- */
   renderFeed();
   renderChannels();
+  renderAllVideos();
   renderComments();
   renderTestimonies();
   connectBackend();

@@ -139,6 +139,7 @@
       <a class="banner vm" href="https://vimeo.com/event/4932392" target="_blank" rel="noopener"><span class="bi">V</span><span><b>Vimeo</b><small>Watch on Vimeo</small></span></a>
       <a class="banner web" href="https://ezekieltvchannel.com/" target="_blank" rel="noopener"><span class="bi">🌐</span><span><b>Website</b><small>ezekieltvchannel.com</small></span></a>
     </div>
+    <a class="btn" href="https://wa.me/27815113949?text=Hello%2C%20I%27d%20like%20to%20contact%20EGEA" target="_blank" rel="noopener" style="display:block;text-align:center;background:#25d366;padding:14px;margin-bottom:12px">💬 Contact us today on WhatsApp</a>
     <div id="feedList" style="margin-top:12px"></div>
   </section>
 
@@ -188,7 +189,7 @@
   <section class="view" id="view-testimonies">
     <h2>Testimonies</h2>
     <div class="card">
-      <div class="meta" style="margin-top:0">Share your testimony as text, audio or video. Everyone can read and listen to shared testimonies.</div>
+      <div class="meta" style="margin-top:0">Send your testimony as text, audio or video to our WhatsApp: +27 81 511 3949.</div>
       <div class="msg" id="backendMsg"></div>
       <label for="tName">Your name (optional)</label>
       <input type="text" id="tName" placeholder="e.g. Sister Mary">
@@ -212,7 +213,7 @@
         <video id="tPreview" class="live" muted playsinline style="display:none"></video>
         <div id="tMediaStatus" class="meta"></div>
       </div>
-      <div style="margin-top:14px"><button class="btn" id="tSubmit">Submit testimony</button></div>
+      <div style="margin-top:14px"><button class="btn" id="tSubmit">Send to WhatsApp</button></div>
       <div class="msg" id="tMsg"></div>
     </div>
     <h2 style="margin-top:18px">Shared testimonies</h2>
@@ -795,48 +796,47 @@
     $("#tMediaStatus").textContent = "Selected: " + f.name + " (" + Math.round(f.size / 1024) + " KB)";
   });
 
+  // Testimonies go to our WhatsApp number
+  const WA_NUMBER = "27815113949";
+  function waLink(text) {
+    return "https://wa.me/" + WA_NUMBER + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+
   $("#tSubmit").addEventListener("click", async () => {
     const msg = $("#tMsg");
-    const btn = $("#tSubmit");
     const name = $("#tName").value.trim() || "Anonymous";
-    if (!db) return setMsg(msg, "Cannot submit here. Open this page from its claude.ai link while signed in.", false);
-
-    const id = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    const record = { name: name, type: kind, createdAt: new Date().toISOString() };
+    const header = "Testimony from " + name + " (" + kind + ")";
 
     if (kind === "text") {
       const text = $("#tText").value.trim();
       if (!text) return setMsg(msg, "Please write your testimony.", false);
-      record.text = text.slice(0, 5000);
-    } else {
-      if (!mediaBlob) return setMsg(msg, "Record or choose a " + kind + " file first.", false);
-      if (mediaBlob.size > 30 * 1024 * 1024) return setMsg(msg, "File is too large (max 30 MB).", false);
-      if (!assets) return setMsg(msg, "Audio and video uploads are not available for you here. Please submit as text, or ask the owner for access.", false);
+      window.open(waLink(header + ":\n\n" + text), "_blank", "noopener");
+      return setMsg(msg, "Opening WhatsApp. Tap send to deliver your testimony.", true);
     }
 
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spin"></span>Saving';
-    try {
-      if (kind !== "text") {
-        const up = await assets.upload(mediaBlob);
-        record.assetId = up.id;
-        record.url = up.url;
-        record.contentType = up.contentType || mediaBlob.type || "";
+    if (!mediaBlob) return setMsg(msg, "Record or choose a " + kind + " file first.", false);
+    const ext = ((mediaBlob.type || "").split("/")[1] || "bin").split(";")[0];
+    const file = new File([mediaBlob], "testimony-" + Date.now() + "." + ext, { type: mediaBlob.type });
+
+    // On phones, share the file straight to WhatsApp
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], text: header });
+        return setMsg(msg, "Choose WhatsApp to send your testimony.", true);
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
       }
-      await db.doc("testimonies/" + id).set(record);
-      $("#tText").value = "";
-      $("#tFile").value = "";
-      $("#tName").value = "";
-      mediaBlob = null;
-      $("#tMediaStatus").textContent = "";
-      setMsg(msg, "Thank you! Your testimony has been shared.", true);
-      renderTestimonies();
-    } catch (err) {
-      setMsg(msg, "Could not save testimony: " + (err && err.message ? err.message : "unknown error"), false);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Submit testimony";
     }
+
+    // Otherwise download the file and open WhatsApp so it can be attached
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    window.open(waLink(header + ". My recording is attached."), "_blank", "noopener");
+    setMsg(msg, "Your file was downloaded. In WhatsApp, attach it to the message to send.", true);
   });
 
   async function renderTestimonies() {

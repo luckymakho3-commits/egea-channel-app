@@ -2,7 +2,7 @@
   "name": "EGEA Signs & Wonders Now",
   "short_name": "EGEA",
   "description": "Ezekiel Guti Evangelistic Association - latest videos, comments and testimonies",
-  "start_url": "index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f5fb",

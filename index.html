@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EGEA Signs &amp; Wonders Now</title>
 <meta name="description" content="Ezekiel Guti Evangelistic Association - latest videos, comments and testimonies">
+<meta name="theme-color" content="#0a1aa8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EGEA">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   :root {
     --blue: #0a1aa8; --yellow: #e8d400; --bg: #f3f5fb; --card: #ffffff;
@@ -785,6 +791,11 @@
   renderTestimonies();
   connectBackend();
   if (state.apiKey && state.channels.length) loadAll();
+
+  // Offline support and "Install app" only work on the hosted site (needs https)
+  if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
 </script>
 </body>

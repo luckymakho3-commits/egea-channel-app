@@ -343,7 +343,9 @@
           '<div class="title">' + esc(c.title) + '</div>' +
           '<div class="meta"><span class="badge">' + esc(badgeText[c.kind] || "Website") + '</span></div>' +
           '<div class="meta">' + link + '</div>' +
-          '<div style="margin-top:8px"><button class="btn small danger" data-remove="' + i + '">Remove</button></div>' +
+          '<div class="inline" style="margin-top:8px"><button class="btn small" data-play-channel="' + i + '">▶ Play now</button>' +
+          '<button class="btn small danger" data-remove="' + i + '">Remove</button></div>' +
+          '<div data-channel-player="' + i + '"></div>' +
         '</div></div>';
     }).join("");
   }
@@ -358,6 +360,23 @@
     save("egea.channels", state.channels);
     renderChannels();
     loadFeed();
+  });
+
+  // "Play now" on each channel: plays inside the app where the site allows it
+  $("#channelList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-play-channel]");
+    if (!btn) return;
+    const i = Number(btn.dataset.playChannel);
+    const c = state.channels[i];
+    if (!c) return;
+    if (c.kind === "website") { window.open(c.url, "_blank", "noopener"); return; }
+    let src = "";
+    if (c.kind === "youtube") src = "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(c.id);
+    else if (c.kind === "video") src = embedUrl({ videoId: c.id });
+    else if (c.kind === "vimeo") src = embedUrl({ url: c.url });
+    const box = document.querySelector('[data-channel-player="' + i + '"]');
+    if (!box || !src) return;
+    box.innerHTML = '<iframe src="' + esc(src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px"></iframe>';
   });
 
   async function addChannel() {

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EGEA Signs &amp; Wonders Now</title>
+<meta name="description" content="Ezekiel Guti Evangelistic Association - latest videos, comments and testimonies">
+<style>
+  :root {
+    --blue: #0a1aa8; --yellow: #e8d400; --bg: #f3f5fb; --card: #ffffff;
+    --text: #15183a; --muted: #5d6280; --line: #dfe3f0; --danger: #c62828; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0d1026; --card: #171c3d; --text: #f2f3fb; --muted: #a8aed0; --line: #2a3060; }
+  }
+  :root[data-theme="dark"] { --bg: #0d1026; --card: #171c3d; --text: #f2f3fb; --muted: #a8aed0; --line: #2a3060; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    padding-bottom: 80px; overflow-x: hidden;
+  }
+  header {
+    background: var(--blue); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 10;
+  }
+  header .logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; flex: 0 0 44px; }
+  header h1 { font-size: 16px; margin: 0; line-height: 1.2; }
+  header small { color: var(--yellow); font-weight: 600; letter-spacing: .3px; }
+  header .spacer { flex: 1; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  nav.bottom {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(4, 1fr); z-index: 10;
+  }
+  nav.bottom button {
+    background: none; border: 0; color: var(--muted); padding: 10px 4px 12px; font-size: 12px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  nav.bottom button .ico { font-size: 20px; line-height: 1; }
+  nav.bottom button.active { color: var(--blue); font-weight: 700; }
+  .view { display: none; }
+  .view.active { display: block; }
+  h2 { font-size: 20px; margin: 4px 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+  .row { display: flex; gap: 12px; align-items: flex-start; }
+  .thumb { width: 152px; min-width: 152px; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; background: var(--line); }
+  .thumb.round { width: 48px; min-width: 48px; height: 48px; aspect-ratio: 1; border-radius: 50%; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; word-break: break-word; }
+  .title { font-weight: 650; line-height: 1.3; font-size: 15px; word-break: break-word; }
+  a { color: var(--blue); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; background: var(--yellow); color: #222; padding: 2px 8px; border-radius: 999px; }
+  .btn { background: var(--blue); color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid #fff; }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 10px; font-size: 13px; }
+  input[type=text], input[type=url], input[type=password], textarea {
+    width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); font-size: 15px; font-family: inherit;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  label { font-size: 13px; color: var(--muted); display: block; margin: 10px 0 6px; }
+  .inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .inline > input { flex: 1; min-width: 0; }
+  .msg { font-size: 13px; margin-top: 8px; }
+  .msg.err { color: var(--danger); }
+  .msg.ok { color: #1b7a34; }
+  .empty { text-align: center; color: var(--muted); padding: 28px 12px; }
+  .comment { border-top: 1px solid var(--line); padding: 10px 0; }
+  .comment .author { font-weight: 650; font-size: 14px; }
+  .comment .text { font-size: 14px; margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg label { margin: 0; }
+  .seg input { display: none; }
+  .seg span { display: inline-block; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); cursor: pointer; font-size: 14px; color: var(--text); }
+  .seg input:checked + span { background: var(--blue); color: #fff; border-color: var(--blue); }
+  video, audio { width: 100%; border-radius: 10px; margin-top: 8px; }
+  video.live { max-height: 260px; background: #000; }
+  details summary { cursor: pointer; color: var(--blue); font-weight: 600; font-size: 14px; }
+  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -1px; margin-right: 6px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  @media (max-width: 480px) { .thumb { width: 120px; min-width: 120px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" src="icons/icon-192.png" alt="EGEA logo">
+  <div>
+    <h1>Ezekiel Guti Evangelistic Association</h1>
+    <small>SIGNS &amp; WONDERS NOW</small>
+  </div>
+  <span class="spacer"></span>
+  <button class="btn small ghost" id="refreshBtn">Refresh</button>
+</header>
+
+<main>
+  <!-- UPDATES -->
+  <section class="view active" id="view-feed">
+    <h2>Latest updates</h2>
+    <div class="meta" id="feedStatus"></div>
+    <div class="card" style="margin-top:12px">
+      <div class="title">🔴 Live</div>
+      <div class="meta">Plays the channel's live stream whenever EGEA is broadcasting.</div>
+      <iframe src="https://www.youtube.com/embed/live_stream?channel=UCjgTRqcA9JJ240PJ0Z5FV8A" title="EGEA live stream" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px"></iframe>
+    </div>
+    <div id="feedList" style="margin-top:12px"></div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section class="view" id="view-channels">
+    <h2>Channels</h2>
+    <div class="card">
+      <label for="channelInput">Add a YouTube channel or a website</label>
+      <div class="inline">
+        <input type="text" id="channelInput" placeholder="youtube.com/@handle, channel link, or https://website.com">
+        <button class="btn" id="addChannelBtn">Add</button>
+      </div>
+      <div class="meta">Examples: <code>https://www.youtube.com/@yourhandle</code>, <code>@yourhandle</code>, or any website link.</div>
+      <div class="msg" id="channelMsg"></div>
+    </div>
+    <div id="channelList"></div>
+    <div class="card">
+      <details>
+        <summary>YouTube API key</summary>
+        <div style="margin-top:10px">
+          <label for="apiKeyInput">API key (stored only in this browser)</label>
+          <div class="inline">
+            <input type="password" id="apiKeyInput" placeholder="Paste your YouTube Data API v3 key">
+            <button class="btn" id="saveKeyBtn">Save</button>
+          </div>
+          <div class="msg" id="keyMsg"></div>
+          <div class="meta">Get a free key: Google Cloud Console → new project → enable <b>YouTube Data API v3</b> → Credentials → Create API key.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- COMMENTS -->
+  <section class="view" id="view-comments">
+    <h2>Comments &amp; reviews</h2>
+    <div class="meta" style="margin-bottom:10px">Comments people post on your latest videos.</div>
+    <div class="meta" id="commentsStatus"></div>
+    <div id="commentList" style="margin-top:10px"></div>
+  </section>
+
+  <!-- TESTIMONIES -->
+  <section class="view" id="view-testimonies">
+    <h2>Testimonies</h2>
+    <div class="card">
+      <div class="meta" style="margin-top:0">Share your testimony as text, audio or video. Everyone can read and listen to shared testimonies.</div>
+      <div class="msg" id="backendMsg"></div>
+      <label for="tName">Your name (optional)</label>
+      <input type="text" id="tName" placeholder="e.g. Sister Mary">
+      <label>Type</label>
+      <div class="seg" id="tKind">
+        <label><input type="radio" name="kind" value="text" checked><span>Text</span></label>
+        <label><input type="radio" name="kind" value="audio"><span>Audio</span></label>
+        <label><input type="radio" name="kind" value="video"><span>Video</span></label>
+      </div>
+      <div id="tTextBox">
+        <label for="tText">Your testimony</label>
+        <textarea id="tText" placeholder="Write your testimony here..."></textarea>
+      </div>
+      <div id="tMediaBox" style="display:none">
+        <label>Record now or choose a file (max 30 MB)</label>
+        <div class="inline">
+          <button class="btn small" id="recStart">● Record</button>
+          <button class="btn small danger" id="recStop" disabled>■ Stop</button>
+          <input type="file" id="tFile" style="font-size:13px;max-width:100%">
+        </div>
+        <video id="tPreview" class="live" muted playsinline style="display:none"></video>
+        <div id="tMediaStatus" class="meta"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn" id="tSubmit">Submit testimony</button></div>
+      <div class="msg" id="tMsg"></div>
+    </div>
+    <h2 style="margin-top:18px">Shared testimonies</h2>
+    <div id="testimonyList"></div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button data-view="feed" class="active"><span class="ico">▶</span>Updates</button>
+  <button data-view="channels"><span class="ico">📺</span>Channels</button>
+  <button data-view="comments"><span class="ico">💬</span>Comments</button>
+  <button data-view="testimonies"><span class="ico">🎙</span>Testimonies</button>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const API = "https://www.googleapis.com/youtube/v3";
+  const $ = (sel) => document.querySelector(sel);
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+    catch (e) { return ""; }
+  }
+  function store(key, fallback) {
+    try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }
+    catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* blocked */ }
+  }
+  function setMsg(el, text, ok) {
+    el.textContent = text || "";
+    el.className = "msg " + (ok ? "ok" : "err");
+  }
+
+  // Videos from ezekieltvchannel.com "works" pages, added once per browser
+  if (!store("egea.seeded.v3", false)) {
+    const seedChannels = store("egea.channels", []);
+    if (!seedChannels.some(c => c.kind === "youtube" && c.id === "UCjgTRqcA9JJ240PJ0Z5FV8A")) {
+      seedChannels.push({ kind: "youtube", id: "UCjgTRqcA9JJ240PJ0Z5FV8A", title: "EGEA SIGNS & WONDERS NOW", thumb: "icons/icon-192.png", uploads: "UUjgTRqcA9JJ240PJ0Z5FV8A" });
+    }
+    [["ELV0Cr3B6io", "Dry Bones"], ["ZIXm5xcjhP4", "Ngaone"]].forEach(([id, title]) => {
+      if (!seedChannels.some(c => c.kind === "video" && c.id === id)) {
+        seedChannels.push({ kind: "video", id: id, title: title, thumb: "https://i.ytimg.com/vi/" + id + "/default.jpg" });
+      }
+    });
+    const vimeoUrl = "https://vimeo.com/event/4932392";
+    if (!seedChannels.some(c => c.kind === "vimeo" && c.url === vimeoUrl)) {
+      seedChannels.push({ kind: "vimeo", id: vimeoUrl, url: vimeoUrl, title: "Ezekiel TV Channel (Vimeo event)", thumb: "", addedAt: new Date().toISOString() });
+    }
+    save("egea.channels", seedChannels);
+    save("egea.seeded.v3", true);
+  }
+
+  const state = {
+    apiKey: store("egea.apiKey", ""),
+    channels: store("egea.channels", []),
+    feed: store("egea.feed", []),
+    comments: store("egea.comments", []),
+    loading: false
+  };
+
+  /* ---------- tabs ---------- */
+  function showView(name) {
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+    document.querySelectorAll("nav.bottom button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("nav.bottom button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+
+  /* ---------- YouTube API ---------- */
+  async function yt(path, params) {
+    if (!state.apiKey) throw new Error("Add your YouTube API key first (Channels tab → YouTube API key).");
+    const qs = new URLSearchParams(Object.assign({}, params, { key: state.apiKey }));
+    const res = await fetch(API + "/" + path + "?" + qs.toString());
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error((data.error && data.error.message) || ("Request failed (" + res.status + ")"));
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function parseChannelInput(raw) {
+    const input = raw.trim();
+    if (!input) return null;
+    let m;
+    if ((m = input.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/))) return { video: m[1] };
+    if ((m = input.match(/^([\w-]{11})$/)) && !/^UC/.test(input)) return { video: m[1] };
+    if ((m = input.match(/vimeo\.com\/(?:event\/)?\d+/i))) return { vimeo: /^https?:/i.test(input) ? input : "https://" + input };
+    if ((m = input.match(/youtube\.com\/channel\/(UC[\w-]+)/i))) return { id: m[1] };
+    if ((m = input.match(/^(UC[\w-]{20,})$/))) return { id: m[1] };
+    if ((m = input.match(/youtube\.com\/@([\w.\-]+)/i))) return { handle: "@" + m[1] };
+    if ((m = input.match(/^@([\w.\-]+)$/))) return { handle: "@" + m[1] };
+    if ((m = input.match(/youtube\.com\/user\/([\w.\-]+)/i))) return { username: m[1] };
+    if ((m = input.match(/youtube\.com\/c\/([\w.\-]+)/i))) return { search: m[1] };
+    if (/^https?:\/\//i.test(input) && !/youtu\.?be/i.test(input)) return { website: input };
+    return { search: input.replace(/.*\//, "") };
+  }
+
+  async function resolveChannel(parsed) {
+    let item = null;
+    if (parsed.id || parsed.handle || parsed.username) {
+      const params = { part: "snippet,contentDetails" };
+      if (parsed.id) params.id = parsed.id;
+      if (parsed.handle) params.forHandle = parsed.handle;
+      if (parsed.username) params.forUsername = parsed.username;
+      const data = await yt("channels", params);
+      item = data.items && data.items[0];
+    }
+    if (!item && parsed.search) {
+      const s = await yt("search", { part: "snippet", type: "channel", maxResults: 1, q: parsed.search });
+      const first = s.items && s.items[0];
+      if (first) {
+        const data = await yt("channels", { part: "snippet,contentDetails", id: first.snippet.channelId });
+        item = data.items && data.items[0];
+      }
+    }
+    if (!item) throw new Error("YouTube channel not found. Try the full channel link.");
+    return {
+      kind: "youtube", id: item.id, title: item.snippet.title,
+      thumb: (item.snippet.thumbnails.default || {}).url || "",
+      uploads: item.contentDetails.relatedPlaylists.uploads
+    };
+  }
+
+  /* ---------- Vimeo (public oEmbed, no key needed) ---------- */
+  async function vimeoInfo(url) {
+    const res = await fetch("https://vimeo.com/api/oembed.json?url=" + encodeURIComponent(url));
+    if (!res.ok) throw new Error("Vimeo item not found (" + res.status + ")");
+    return res.json();
+  }
+
+  /* ---------- Channels ---------- */
+  function renderChannels() {
+    const list = $("#channelList");
+    if (!state.channels.length) {
+      list.innerHTML = '<div class="card empty">No channels yet. Add your YouTube channel above.</div>';
+      return;
+    }
+    const badgeText = { youtube: "YouTube channel", video: "YouTube video", vimeo: "Vimeo", website: "Website" };
+    list.innerHTML = state.channels.map((c, i) => {
+      const thumb = c.kind === "youtube" || c.kind === "video" || c.kind === "vimeo"
+        ? '<img class="thumb round" src="' + esc(c.thumb) + '" alt="">'
+        : '<div class="thumb round" style="display:flex;align-items:center;justify-content:center;font-size:20px">🌐</div>';
+      let link;
+      if (c.kind === "youtube") link = '<a href="https://www.youtube.com/channel/' + esc(c.id) + '" target="_blank" rel="noopener">Open on YouTube</a>';
+      else if (c.kind === "video") link = '<a href="https://www.youtube.com/watch?v=' + esc(c.id) + '" target="_blank" rel="noopener">Watch on YouTube</a>';
+      else link = '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.url) + '</a>';
+      return '<div class="card row">' + thumb +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="title">' + esc(c.title) + '</div>' +
+          '<div class="meta"><span class="badge">' + esc(badgeText[c.kind] || "Website") + '</span></div>' +
+          '<div class="meta">' + link + '</div>' +
+          '<div style="margin-top:8px"><button class="btn small danger" data-remove="' + i + '">Remove</button></div>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  $("#channelList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-remove]");
+    if (!btn) return;
+    const i = Number(btn.dataset.remove);
+    const c = state.channels[i];
+    if (!c || !confirm("Remove " + c.title + "?")) return;
+    state.channels.splice(i, 1);
+    save("egea.channels", state.channels);
+    renderChannels();
+    loadFeed();
+  });
+
+  async function addChannel() {
+    const input = $("#channelInput");
+    const msg = $("#channelMsg");
+    const btn = $("#addChannelBtn");
+    const parsed = parseChannelInput(input.value);
+    if (!parsed) return setMsg(msg, "Please enter a channel link or website.", false);
+    btn.disabled = true;
+    try {
+      let channel;
+      if (parsed.website) {
+        channel = { kind: "website", id: parsed.website, title: parsed.website.replace(/^https?:\/\//i, "").replace(/\/$/, ""), url: parsed.website };
+      } else if (parsed.vimeo) {
+        const o = await vimeoInfo(parsed.vimeo);
+        channel = { kind: "vimeo", id: parsed.vimeo, title: o.title, thumb: o.thumbnail_url || "", url: parsed.vimeo, addedAt: new Date().toISOString() };
+      } else if (parsed.video) {
+        const data = await yt("videos", { part: "snippet", id: parsed.video });
+        const item = data.items && data.items[0];
+        if (!item) throw new Error("YouTube video not found.");
+        channel = { kind: "video", id: item.id, title: item.snippet.title, thumb: (item.snippet.thumbnails.default || {}).url || "" };
+      } else {
+        channel = await resolveChannel(parsed);
+      }
+      if (state.channels.some(c => c.id === channel.id && c.kind === channel.kind)) {
+        return setMsg(msg, "That channel is already added.", false);
+      }
+      state.channels.push(channel);
+      save("egea.channels", state.channels);
+      input.value = "";
+      setMsg(msg, "Added " + channel.title + ".", true);
+      renderChannels();
+      loadFeed();
+    } catch (err) {
+      setMsg(msg, err.message, false);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  $("#addChannelBtn").addEventListener("click", addChannel);
+  $("#channelInput").addEventListener("keydown", (e) => { if (e.key === "Enter") addChannel(); });
+
+  $("#apiKeyInput").value = state.apiKey;
+  $("#saveKeyBtn").addEventListener("click", () => {
+    state.apiKey = $("#apiKeyInput").value.trim();
+    save("egea.apiKey", state.apiKey);
+    setMsg($("#keyMsg"), state.apiKey ? "Saved. Refreshing..." : "Key removed.", true);
+    if (state.apiKey) loadAll();
+  });
+
+  /* ---------- Feed ---------- */
+  function renderFeed() {
+    const list = $("#feedList");
+    const ytChannels = state.channels.filter(c => c.kind === "youtube");
+    const sites = state.channels.filter(c => c.kind === "website");
+    let html;
+    if (!state.channels.length) html = '<div class="card empty">Add your YouTube channel in the Channels tab to see updates here.</div>';
+    else if (!state.feed.length) html = '<div class="card empty">No videos loaded yet. Tap Refresh.</div>';
+    else html = state.feed.map((v, i) => {
+      const link = v.url || ("https://www.youtube.com/watch?v=" + v.videoId);
+      return '<div class="card">' +
+        '<div class="row">' +
+          '<img class="thumb" src="' + esc(v.thumb) + '" alt="" loading="lazy">' +
+          '<div style="flex:1;min-width:0"><div class="title">' + esc(v.title) + '</div>' +
+          '<div class="meta">' + esc(v.channelTitle) + '</div><div class="meta">' + fmtDate(v.publishedAt) + '</div>' +
+          '<div class="inline" style="margin-top:8px"><button class="btn small" data-play="' + i + '">▶ Play here</button>' +
+          '<a class="meta" href="' + esc(link) + '" target="_blank" rel="noopener">Open</a></div></div>' +
+        '</div>' +
+        '<div data-player="' + i + '"></div>' +
+      '</div>';
+    }).join("");
+    if (sites.length) {
+      html += '<h2 style="margin-top:18px">Websites</h2>' + sites.map(s =>
+        '<a class="card row" href="' + esc(s.url) + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">' +
+          '<div style="font-size:22px">🌐</div><div class="title" style="word-break:break-all">' + esc(s.title) + '</div></a>'
+      ).join("");
+    }
+    list.innerHTML = html;
+    const last = store("egea.lastUpdated", null);
+    $("#feedStatus").textContent = (ytChannels.length ? ytChannels.length + " YouTube channel(s)" : "No YouTube channels yet") +
+      (last ? " · Updated " + new Date(last).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "");
+  }
+
+  async function loadFeed() {
+    const ytChannels = state.channels.filter(c => c.kind === "youtube");
+    const videoSources = state.channels.filter(c => c.kind === "video");
+    const vimeoSources = state.channels.filter(c => c.kind === "vimeo");
+    if (!ytChannels.length && !videoSources.length && !vimeoSources.length) { state.feed = []; save("egea.feed", state.feed); renderFeed(); return; }
+    const all = [];
+    const errors = [];
+    for (const v of vimeoSources) {
+      try {
+        const o = await vimeoInfo(v.url);
+        all.push({ videoId: "", url: v.url, title: o.title, channelTitle: o.author_name || "Vimeo", publishedAt: v.addedAt || new Date().toISOString(), thumb: o.thumbnail_url || "" });
+      } catch (err) { errors.push("Vimeo: " + err.message); }
+    }
+    if (!state.apiKey) {
+      if (ytChannels.length || videoSources.length) errors.push("Add your API key to load YouTube updates.");
+    } else if (videoSources.length) {
+      try {
+        const data = await yt("videos", { part: "snippet", id: videoSources.map(v => v.id).slice(0, 50).join(",") });
+        (data.items || []).forEach(it => {
+          const sn = it.snippet;
+          all.push({
+            videoId: it.id, title: sn.title, channelTitle: sn.channelTitle,
+            publishedAt: sn.publishedAt,
+            thumb: ((sn.thumbnails && (sn.thumbnails.medium || sn.thumbnails.default)) || {}).url || ""
+          });
+        });
+      } catch (err) { errors.push("Videos: " + err.message); }
+    }
+    for (const c of (state.apiKey ? ytChannels : [])) {
+      try {
+        const data = await yt("playlistItems", { part: "snippet,contentDetails", playlistId: c.uploads, maxResults: 15 });
+        (data.items || []).forEach(it => {
+          const sn = it.snippet;
+          if (!sn || !sn.resourceId) return;
+          all.push({
+            videoId: sn.resourceId.videoId, title: sn.title,
+            channelTitle: sn.channelTitle || c.title,
+            publishedAt: (it.contentDetails && it.contentDetails.videoPublishedAt) || sn.publishedAt,
+            thumb: ((sn.thumbnails && (sn.thumbnails.medium || sn.thumbnails.default)) || {}).url || ""
+          });
+        });
+      } catch (err) { errors.push(c.title + ": " + err.message); }
+    }
+    all.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+    state.feed = all.slice(0, 60);
+    save("egea.feed", state.feed);
+    save("egea.lastUpdated", Date.now());
+    renderFeed();
+    if (errors.length) setMsg($("#keyMsg"), errors.join(" | "), false);
+  }
+
+  /* ---------- Comments ---------- */
+  function renderComments() {
+    const list = $("#commentList");
+    if (!state.comments.length) { list.innerHTML = '<div class="card empty">No comments yet.</div>'; return; }
+    list.innerHTML = state.comments.map(c =>
+      '<div class="card">' +
+        '<div class="meta" style="margin-top:0"><a href="https://www.youtube.com/watch?v=' + esc(c.videoId) + '" target="_blank" rel="noopener">' + esc(c.videoTitle) + '</a></div>' +
+        '<div class="comment" style="border:0;padding-top:8px">' +
+          '<div class="author">' + esc(c.author) + ' <span class="meta" style="font-weight:400">· ' + fmtDate(c.publishedAt) + (c.likes ? ' · 👍 ' + c.likes : '') + '</span></div>' +
+          '<div class="text">' + esc(c.text) + '</div>' +
+        '</div></div>'
+    ).join("");
+  }
+
+  async function loadComments() {
+    const videos = state.feed.slice(0, 8);
+    if (!videos.length) { $("#commentsStatus").textContent = "Load updates first."; renderComments(); return; }
+    if (!state.apiKey) { $("#commentsStatus").textContent = "Add your API key first."; return; }
+    $("#commentsStatus").textContent = "Loading comments...";
+    const found = [];
+    let disabled = 0;
+    for (const v of videos) {
+      try {
+        const data = await yt("commentThreads", { part: "snippet", videoId: v.videoId, order: "time", maxResults: 20, textFormat: "plainText" });
+        (data.items || []).forEach(t => {
+          const s = t.snippet.topLevelComment.snippet;
+          found.push({ id: t.id, videoId: v.videoId, videoTitle: v.title, author: s.authorDisplayName, text: s.textDisplay, likes: s.likeCount || 0, publishedAt: s.publishedAt });
+        });
+      } catch (err) { if (err.status === 403) disabled++; }
+    }
+    found.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+    state.comments = found.slice(0, 100);
+    save("egea.comments", state.comments);
+    renderComments();
+    $("#commentsStatus").textContent = state.comments.length + " comment(s)" + (disabled ? " · " + disabled + " video(s) have comments turned off" : "");
+  }
+
+  /* ---------- Testimonies (shared backend: db + assets capabilities) ---------- */
+  let db = null;
+  let assets = null;
+  let backendReady = false;
+
+  // Resolve capabilities; null means this view cannot use them (e.g. not signed in).
+  async function connectBackend() {
+    try {
+      if (window.claude && window.claude.use) {
+        const timeout = new Promise((r) => setTimeout(() => r(null), 60000));
+        [db, assets] = await Promise.all([
+          Promise.race([window.claude.use("db"), timeout]),
+          Promise.race([window.claude.use("assets"), timeout])
+        ]);
+      }
+    } catch (e) { db = null; assets = null; }
+    backendReady = !!db;
+    if (!backendReady) {
+      setMsg($("#backendMsg"), "Testimonies are not connected in this view. Open this page from its claude.ai link while signed in.", false);
+    } else {
+      $("#backendMsg").textContent = "";
+    }
+    renderTestimonies();
+  }
+
+  let kind = "text";
+  let mediaBlob = null;
+  let recorder = null;
+  let recStream = null;
+  let recChunks = [];
+
+  document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener("change", () => {
+    kind = document.querySelector('input[name="kind"]:checked').value;
+    $("#tTextBox").style.display = kind === "text" ? "" : "none";
+    $("#tMediaBox").style.display = kind === "text" ? "none" : "";
+    $("#tFile").accept = kind === "audio" ? "audio/*" : "video/*";
+    mediaBlob = null;
+    $("#tMediaStatus").textContent = "";
+    stopStream();
+  }));
+
+  function stopStream() {
+    if (recStream) recStream.getTracks().forEach(t => t.stop());
+    recStream = null;
+    const p = $("#tPreview");
+    p.srcObject = null;
+    p.style.display = "none";
+  }
+
+  $("#recStart").addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !window.MediaRecorder) return setMsg($("#tMsg"), "Recording is not supported on this browser. Choose a file instead.", false);
+    try {
+      recStream = await navigator.mediaDevices.getUserMedia(kind === "video" ? { audio: true, video: true } : { audio: true });
+    } catch (err) {
+      return setMsg($("#tMsg"), "Please allow microphone" + (kind === "video" ? " and camera" : "") + " access.", false);
+    }
+    const p = $("#tPreview");
+    if (kind === "video") { p.srcObject = recStream; p.style.display = "block"; p.play().catch(() => {}); }
+    recChunks = [];
+    recorder = new MediaRecorder(recStream);
+    recorder.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
+    recorder.onstop = () => {
+      mediaBlob = new Blob(recChunks, { type: recorder.mimeType || (kind === "video" ? "video/webm" : "audio/webm") });
+      $("#tMediaStatus").textContent = "Recording ready (" + Math.round(mediaBlob.size / 1024) + " KB).";
+      stopStream();
+    };
+    recorder.start();
+    $("#recStart").disabled = true;
+    $("#recStop").disabled = false;
+    $("#tMediaStatus").textContent = "Recording...";
+  });
+
+  $("#recStop").addEventListener("click", () => {
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    $("#recStart").disabled = false;
+    $("#recStop").disabled = true;
+  });
+
+  $("#tFile").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    mediaBlob = f;
+    $("#tMediaStatus").textContent = "Selected: " + f.name + " (" + Math.round(f.size / 1024) + " KB)";
+  });
+
+  $("#tSubmit").addEventListener("click", async () => {
+    const msg = $("#tMsg");
+    const btn = $("#tSubmit");
+    const name = $("#tName").value.trim() || "Anonymous";
+    if (!db) return setMsg(msg, "Cannot submit here. Open this page from its claude.ai link while signed in.", false);
+
+    const id = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const record = { name: name, type: kind, createdAt: new Date().toISOString() };
+
+    if (kind === "text") {
+      const text = $("#tText").value.trim();
+      if (!text) return setMsg(msg, "Please write your testimony.", false);
+      record.text = text.slice(0, 5000);
+    } else {
+      if (!mediaBlob) return setMsg(msg, "Record or choose a " + kind + " file first.", false);
+      if (mediaBlob.size > 30 * 1024 * 1024) return setMsg(msg, "File is too large (max 30 MB).", false);
+      if (!assets) return setMsg(msg, "Audio and video uploads are not available for you here. Please submit as text, or ask the owner for access.", false);
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>Saving';
+    try {
+      if (kind !== "text") {
+        const up = await assets.upload(mediaBlob);
+        record.assetId = up.id;
+        record.url = up.url;
+        record.contentType = up.contentType || mediaBlob.type || "";
+      }
+      await db.doc("testimonies/" + id).set(record);
+      $("#tText").value = "";
+      $("#tFile").value = "";
+      $("#tName").value = "";
+      mediaBlob = null;
+      $("#tMediaStatus").textContent = "";
+      setMsg(msg, "Thank you! Your testimony has been shared.", true);
+      renderTestimonies();
+    } catch (err) {
+      setMsg(msg, "Could not save testimony: " + (err && err.message ? err.message : "unknown error"), false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Submit testimony";
+    }
+  });
+
+  async function renderTestimonies() {
+    const list = $("#testimonyList");
+    if (!db) {
+      list.innerHTML = '<div class="card empty">Shared testimonies will appear here when the page is connected.</div>';
+      return;
+    }
+    let items = [];
+    try {
+      const snap = await db.collection("testimonies").get();
+      const docs = (snap && snap.docs) || [];
+      items = docs.map((d) => {
+        const data = typeof d.data === "function" ? d.data() : (d.data || {});
+        return Object.assign({ _id: d.id }, data);
+      });
+    } catch (e) {
+      list.innerHTML = '<div class="card empty">Could not load testimonies. Tap Refresh to try again.</div>';
+      return;
+    }
+    items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    if (!items.length) { list.innerHTML = '<div class="card empty">No testimonies yet. Be the first to share yours.</div>'; return; }
+
+    list.innerHTML = "";
+    items.forEach((t) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const top = document.createElement("div");
+      top.className = "row";
+      top.style.justifyContent = "space-between";
+      top.style.alignItems = "center";
+      const who = document.createElement("div");
+      const nm = document.createElement("span");
+      nm.style.fontWeight = "700";
+      nm.textContent = t.name || "Anonymous";
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.style.marginLeft = "6px";
+      badge.textContent = t.type === "text" ? "Text" : t.type === "audio" ? "Audio" : "Video";
+      who.appendChild(nm);
+      who.appendChild(badge);
+      const when = document.createElement("div");
+      when.className = "meta";
+      when.style.marginTop = "0";
+      when.textContent = fmtDate(t.createdAt);
+      top.appendChild(who);
+      top.appendChild(when);
+      card.appendChild(top);
+
+      if (t.type === "text") {
+        const p = document.createElement("div");
+        p.className = "text";
+        p.style.whiteSpace = "pre-wrap";
+        p.style.marginTop = "8px";
+        p.textContent = t.text || "";
+        card.appendChild(p);
+      } else if (t.url && (t.url.startsWith("https://") || t.url.startsWith("/_blob/"))) {
+        const media = document.createElement(t.type === "video" ? "video" : "audio");
+        media.controls = true;
+        media.playsInline = true;
+        media.preload = "metadata";
+        media.src = t.url;
+        card.appendChild(media);
+      } else {
+        const p = document.createElement("div");
+        p.className = "meta";
+        p.textContent = "Media unavailable.";
+        card.appendChild(p);
+      }
+
+      const actions = document.createElement("div");
+      actions.style.marginTop = "10px";
+      const del = document.createElement("button");
+      del.className = "btn small danger";
+      del.textContent = "Delete";
+      del.addEventListener("click", async () => {
+        if (!confirm("Delete this testimony?")) return;
+        try {
+          await db.doc("testimonies/" + t._id).delete();
+          renderTestimonies();
+        } catch (e) { alert("Could not delete: " + (e && e.message ? e.message : "error")); }
+      });
+      actions.appendChild(del);
+      card.appendChild(actions);
+      list.appendChild(card);
+    });
+  }
+
+  /* ---------- Inline players ---------- */
+  function embedUrl(v) {
+    if (v.url) {
+      let m;
+      if ((m = v.url.match(/vimeo\.com\/event\/(\d+)/i))) return "https://vimeo.com/event/" + m[1] + "/embed";
+      if ((m = v.url.match(/vimeo\.com\/(\d+)/i))) return "https://player.vimeo.com/video/" + m[1];
+      return "";
+    }
+    return v.videoId ? "https://www.youtube.com/embed/" + encodeURIComponent(v.videoId) : "";
+  }
+
+  $("#feedList").addEventListener("click", (e) => {
+    const el = e.target.closest("[data-play]");
+    if (!el) return;
+    const v = state.feed[Number(el.dataset.play)];
+    const box = document.querySelector('[data-player="' + el.dataset.play + '"]');
+    const src = v ? embedUrl(v) : "";
+    if (!box || !src) return;
+    box.innerHTML = '<iframe src="' + esc(src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px"></iframe>';
+  });
+
+  /* ---------- Load all ---------- */
+  async function loadAll() {
+    if (state.loading) return;
+    state.loading = true;
+    const btn = $("#refreshBtn");
+    btn.innerHTML = '<span class="spin"></span>Updating';
+    try {
+      await loadFeed();
+      await loadComments();
+      await renderTestimonies();
+    } finally {
+      btn.textContent = "Refresh";
+      state.loading = false;
+    }
+  }
+  $("#refreshBtn").addEventListener("click", loadAll);
+
+  setInterval(() => { if (!document.hidden && state.apiKey) loadAll(); }, 10 * 60 * 1000);
+
+  /* ---------- Start ---------- */
+  renderFeed();
+  renderChannels();
+  renderComments();
+  renderTestimonies();
+  connectBackend();
+  if (state.apiKey && state.channels.length) loadAll();
+})();
+</script>
+</body>
+</html>

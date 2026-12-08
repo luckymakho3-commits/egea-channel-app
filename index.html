@@ -147,20 +147,6 @@
   <section class="view" id="view-channels">
     <h2>Videos</h2>
     <div class="card">
-      <label for="channelInput">Add a YouTube channel or a website</label>
-      <div class="inline">
-        <input type="text" id="channelInput" placeholder="youtube.com/@handle, channel link, or https://website.com">
-        <button class="btn" id="addChannelBtn">Add</button>
-      </div>
-      <div class="meta">Examples: <code>https://www.youtube.com/@yourhandle</code>, <code>@yourhandle</code>, or any website link.</div>
-      <div class="msg" id="channelMsg"></div>
-    </div>
-    <h2 style="margin-top:18px">All EGEA videos</h2>
-    <div id="allVideosList"></div>
-    <div style="text-align:center;margin-bottom:12px">
-      <button class="btn" id="loadMoreVideos" style="display:none">Load more videos</button>
-    </div>
-    <div class="card">
       <details>
         <summary>YouTube API key</summary>
         <div style="margin-top:10px">
@@ -544,46 +530,6 @@
     if (!src) { box.innerHTML = '<div class="meta">Most played video not loaded yet. Tap Refresh on the Updates tab (needs your YouTube API key).</div>'; return; }
     box.innerHTML = '<div class="embed"><iframe src="' + esc(src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
   });
-
-  async function addChannel() {
-    const input = $("#channelInput");
-    const msg = $("#channelMsg");
-    const btn = $("#addChannelBtn");
-    const parsed = parseChannelInput(input.value);
-    if (!parsed) return setMsg(msg, "Please enter a channel link or website.", false);
-    btn.disabled = true;
-    try {
-      let channel;
-      if (parsed.website) {
-        channel = { kind: "website", id: parsed.website, title: parsed.website.replace(/^https?:\/\//i, "").replace(/\/$/, ""), url: parsed.website };
-      } else if (parsed.vimeo) {
-        const o = await vimeoInfo(parsed.vimeo);
-        channel = { kind: "vimeo", id: parsed.vimeo, title: o.title, thumb: o.thumbnail_url || "", url: parsed.vimeo, addedAt: new Date().toISOString() };
-      } else if (parsed.video) {
-        const data = await yt("videos", { part: "snippet", id: parsed.video });
-        const item = data.items && data.items[0];
-        if (!item) throw new Error("YouTube video not found.");
-        channel = { kind: "video", id: item.id, title: item.snippet.title, thumb: (item.snippet.thumbnails.default || {}).url || "" };
-      } else {
-        channel = await resolveChannel(parsed);
-      }
-      if (state.channels.some(c => c.id === channel.id && c.kind === channel.kind)) {
-        return setMsg(msg, "That channel is already added.", false);
-      }
-      state.channels.push(channel);
-      save("egea.channels", state.channels);
-      input.value = "";
-      setMsg(msg, "Added " + channel.title + ".", true);
-      renderChannels();
-      loadFeed();
-    } catch (err) {
-      setMsg(msg, err.message, false);
-    } finally {
-      btn.disabled = false;
-    }
-  }
-  $("#addChannelBtn").addEventListener("click", addChannel);
-  $("#channelInput").addEventListener("keydown", (e) => { if (e.key === "Enter") addChannel(); });
 
   $("#apiKeyInput").value = state.apiKey;
   $("#saveKeyBtn").addEventListener("click", () => {

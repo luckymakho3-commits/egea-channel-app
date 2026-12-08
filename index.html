@@ -87,12 +87,21 @@
   details summary { cursor: pointer; color: var(--blue); font-weight: 600; font-size: 14px; }
   .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -1px; margin-right: 6px; }
   @keyframes s { to { transform: rotate(360deg); } }
+  #splash { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; align-items: center; justify-content: center; transition: opacity .5s; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash video { width: 100%; height: 100%; object-fit: contain; }
+  #skipIntro { position: absolute; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.85); color: #15183a; border: 0; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
   .embed { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 10px; border-radius: 10px; overflow: hidden; background: #000; }
   .embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
   @media (max-width: 480px) { .thumb { width: 120px; min-width: 120px; } }
 </style>
 </head>
 <body>
+
+<div id="splash">
+  <video id="introVideo" src="intro.mov" autoplay playsinline preload="auto"></video>
+  <button id="skipIntro" type="button">Skip</button>
+</div>
 
 <header>
   <img class="logo" src="icons/icon-192.png" alt="EGEA logo">
@@ -826,6 +835,26 @@
   $("#refreshBtn").addEventListener("click", loadAll);
 
   setInterval(() => { if (!document.hidden && state.apiKey) loadAll(); }, 10 * 60 * 1000);
+
+  /* ---------- Loading screen (intro video) ---------- */
+  (function () {
+    const splash = document.getElementById("splash");
+    const video = document.getElementById("introVideo");
+    let hidden = false;
+    function hideSplash() {
+      if (hidden) return;
+      hidden = true;
+      splash.classList.add("hide");
+      setTimeout(() => { splash.style.display = "none"; }, 600);
+    }
+    document.getElementById("skipIntro").addEventListener("click", hideSplash);
+    video.addEventListener("ended", hideSplash);
+    video.addEventListener("error", hideSplash);
+    // If the video cannot start, don't block the app
+    setTimeout(hideSplash, 12000);
+    const p = video.play();
+    if (p && p.catch) p.catch(() => { video.muted = true; video.play().catch(hideSplash); });
+  })();
 
   /* ---------- Start ---------- */
   renderFeed();

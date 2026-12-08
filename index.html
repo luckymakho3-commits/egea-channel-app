@@ -91,6 +91,16 @@
   #splash.hide { opacity: 0; pointer-events: none; }
   #splash video { width: 100%; height: 100%; object-fit: contain; }
   #skipIntro { position: absolute; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.85); color: #15183a; border: 0; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .follow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .banner { display: flex; gap: 10px; align-items: center; padding: 14px; border-radius: 14px; color: #fff; text-decoration: none; min-width: 0; }
+  .banner b { display: block; font-size: 15px; }
+  .banner small { display: block; font-size: 12px; opacity: .9; }
+  .bi { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; background: rgba(255,255,255,.22); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+  .banner.fb { background: #1877f2; }
+  .banner.yt { background: #ff0000; }
+  .banner.vm { background: #1ab7ea; }
+  .banner.web { background: #0a1aa8; }
+  @media (max-width: 480px) { .follow { grid-template-columns: 1fr; } }
   .embed { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 10px; border-radius: 10px; overflow: hidden; background: #000; }
   .embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
   @media (max-width: 480px) { .thumb { width: 120px; min-width: 120px; } }
@@ -118,6 +128,12 @@
   <section class="view active" id="view-feed">
     <h2>Latest updates</h2>
     <div class="meta" id="feedStatus"></div>
+    <div class="follow">
+      <a class="banner fb" href="https://www.facebook.com/share/1FSE3F48jH/" target="_blank" rel="noopener"><span class="bi">f</span><span><b>Facebook</b><small>Follow us on Facebook</small></span></a>
+      <a class="banner yt" href="https://www.youtube.com/@egeasignswondersnow7163" target="_blank" rel="noopener"><span class="bi">▶</span><span><b>YouTube</b><small>Subscribe to our channel</small></span></a>
+      <a class="banner vm" href="https://vimeo.com/event/4932392" target="_blank" rel="noopener"><span class="bi">V</span><span><b>Vimeo</b><small>Watch on Vimeo</small></span></a>
+      <a class="banner web" href="https://ezekieltvchannel.com/" target="_blank" rel="noopener"><span class="bi">🌐</span><span><b>Website</b><small>ezekieltvchannel.com</small></span></a>
+    </div>
     <div class="card" style="margin-top:12px">
       <div class="title">🔴 Live</div>
       <div class="meta">Plays EGEA's live stream from Vimeo.</div>

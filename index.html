@@ -423,20 +423,24 @@
     if (!ch || !ch.uploads || !state.apiKey) return;
     if (reset) { allVideos = []; allNextToken = ""; }
     try {
-      const params = { part: "snippet,contentDetails", playlistId: ch.uploads, maxResults: 50 };
-      if (allNextToken) params.pageToken = allNextToken;
-      const data = await yt("playlistItems", params);
-      (data.items || []).forEach(it => {
-        const sn = it.snippet;
-        if (!sn || !sn.resourceId || sn.title === "Private video" || sn.title === "Deleted video") return;
-        allVideos.push({
-          videoId: sn.resourceId.videoId,
-          title: sn.title,
-          publishedAt: (it.contentDetails && it.contentDetails.videoPublishedAt) || sn.publishedAt,
-          thumb: ((sn.thumbnails && (sn.thumbnails.medium || sn.thumbnails.default)) || {}).url || ""
+      // Fetch pages until the whole channel is loaded (up to 40 pages = 2,000 videos)
+      for (let page = 0; page < 40; page++) {
+        const params = { part: "snippet,contentDetails", playlistId: ch.uploads, maxResults: 50 };
+        if (allNextToken) params.pageToken = allNextToken;
+        const data = await yt("playlistItems", params);
+        (data.items || []).forEach(it => {
+          const sn = it.snippet;
+          if (!sn || !sn.resourceId || sn.title === "Private video" || sn.title === "Deleted video") return;
+          allVideos.push({
+            videoId: sn.resourceId.videoId,
+            title: sn.title,
+            publishedAt: (it.contentDetails && it.contentDetails.videoPublishedAt) || sn.publishedAt,
+            thumb: ((sn.thumbnails && (sn.thumbnails.medium || sn.thumbnails.default)) || {}).url || ""
+          });
         });
-      });
-      allNextToken = data.nextPageToken || "";
+        allNextToken = data.nextPageToken || "";
+        if (!allNextToken) break;
+      }
       save("egea.allVideos", allVideos);
       renderAllVideos();
     } catch (err) {

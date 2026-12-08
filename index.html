@@ -224,6 +224,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
   function fmtDate(iso) {
+    if (!iso) return "";
     try { return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
     catch (e) { return ""; }
   }
@@ -351,7 +352,46 @@
   }
 
   /* ---------- All videos from the EGEA YouTube channel ---------- */
+  // Saved list of the EGEA channel videos (first page), so they show without an API key
+  const SAVED_VIDEOS = [
+    { videoId: "Rp9HK4nkLmQ", title: "ARCHBISHOP EUNOR GUTI - RECEIVE YOUR HEALING TODAY" },
+    { videoId: "ezIHUCynBcQ", title: "Fundamentals of Faith - Evangelist Reuben" },
+    { videoId: "7JAbpFi_6Ts", title: "Evil Winds - Wiseman Conference South Africa" },
+    { videoId: "1t15sxfLVzU", title: "Overseer Manyati - The Life Of The General Of God Archbishop Ezekiel H Guti" },
+    { videoId: "nsn0hx3XxP8", title: "NO MORE ROMANCE" },
+    { videoId: "q6pgPt5yC3I", title: "MY ENCOUNTER WITH GOD'S GENERAL ARCHBISHOP EZEKIEL GUTI" },
+    { videoId: "gwBTFvzgujo", title: "LEVELS IN THE HOLY SPIRIT" },
+    { videoId: "ogG0k1JEHGg", title: "Healing by understanding the word of God" },
+    { videoId: "IYUFQfOcs4E", title: "Born Again Kingdom Dynamics - Evangelist Reuben Guti" },
+    { videoId: "QyhRd3IYRms", title: "Practical Steps to be Baptized in the Holy Spirit" },
+    { videoId: "ekwIiGklLHI", title: "Overcoming The Spirit Heaviness - Evangelist Reuben" },
+    { videoId: "Omhb35HK_b0", title: "Sanctification Pastor Julie (Cape Town South Africa)" },
+    { videoId: "_GgLWLWiGew", title: "PRAY ALONG APOSTLE EH GUTI FOR YOUR HEALING" },
+    { videoId: "Qud5CJQxz-g", title: "Tools On How To Cast Out Demons" },
+    { videoId: "6PrMudtWGZc", title: "Your Mercy - Melinda" },
+    { videoId: "ZjOXwd7cgDI", title: "Why Other People Don't get Delivered? - Ev Reuben Guti" },
+    { videoId: "OVNXIoVh0zw", title: "8 Minutes Of Intensive Tongues with the Global Apostle Ezekiel H. Guti" },
+    { videoId: "Pnk0H4fZkyg", title: "Holy Spirit & Holy Holy - Melinda With EGEA" },
+    { videoId: "VojfFOZMcOM", title: "Dealing With Negative Soul Ties - Evangelist Reuben" },
+    { videoId: "fljoyDdB0r8", title: "Removing Burdens - Evangelist Reuben (FIFMI East London South Africa)" },
+    { videoId: "gX0bqkEH7ys", title: "Pastor Julie Guti -We are Work In Progress" },
+    { videoId: "FF4vDiz_krs", title: "ANGELS Are Ministering Spirits - APOSTLE EZEKIEL GUTI" },
+    { videoId: "z1Bpqs688VI", title: "MEN OUGHT TO PRAY ALWAYS" },
+    { videoId: "JHZCNRlIawA", title: "PRAY WITH BABA GUTI - BELIEVE & RECEIVE" },
+    { videoId: "l8vmvuq8fdo", title: "Deliverance From The Spirit Of Limitation - Evangelist Reuben" },
+    { videoId: "dkgCTsWdf7M", title: "All things are POSSIBLE (FIFMI Botswana 2017)" },
+    { videoId: "fUAh60jhCkw", title: "CHRIST IN YOU" },
+    { videoId: "NoXpYBKbW3k", title: "Delievrance From Demonic Cycles - Evangelist Reuben Guti" },
+    { videoId: "MAFEWKop9BA", title: "Pastor  Julie Guti - Forgiveness (FIFMI Namibia)" },
+    { videoId: "VpzBydu-BxQ", title: "Pastor Julie Guti - Maintain a Good Heart (FIFMI LIMPOPO SOUTH SA)" },
+  ];
+  const savedAsVideos = SAVED_VIDEOS.map(v => ({
+    videoId: v.videoId, title: v.title,
+    publishedAt: "",
+    thumb: "https://i.ytimg.com/vi/" + v.videoId + "/mqdefault.jpg"
+  }));
   let allVideos = store("egea.allVideos", []);
+  if (!allVideos.length) allVideos = savedAsVideos;
   let allNextToken = "";
 
   function renderAllVideos() {
